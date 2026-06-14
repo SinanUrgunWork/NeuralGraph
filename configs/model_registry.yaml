@@ -1,0 +1,50 @@
+# Model Registry — Hangi görev için hangi model kullanılır
+# Modeli değiştirmek istersen sadece bu dosyayı güncellersin.
+
+models:
+  planner:
+    provider: "openai"
+    model_id: "gpt-4o-mini"
+    temperature: 0.0
+    description: "Sorguyu alt-sorulara böler. Ucuz + hızlı JSON output."
+
+  retriever:
+    provider: "openai"
+    model_id: "gpt-4o-mini"
+    temperature: 0.0
+    description: "Hybrid RAG retrieval koordinatörü."
+
+  reasoner:
+    provider: "openai"
+    model_id: "gpt-4o"
+    temperature: 0.0
+    description: "Ana cevap üretimi. En kritik adım, kalite modeli."
+
+  critic:
+    provider: "openai"
+    model_id: "gpt-4o-mini"
+    temperature: 0.0
+    description: "Hallucination kontrolü ve confidence scoring."
+
+  judge:
+    provider: "openai"
+    model_id: "gpt-4o"
+    temperature: 0.0
+    description: "LLM-as-Judge evaluation. Güvenilir değerlendirme."
+
+  embedding:
+    provider: "openai"
+    model_id: "text-embedding-3-small"
+    dimensions: 1536
+    description: "Qdrant için chunk embedding. Ucuz + kaliteli."
+
+  local_finetuned:
+    provider: "vllm"
+    model_id: "mistralai/Mistral-7B-Instruct-v0.2"
+    lora_adapter: "models/mistral-7b-neuralgraph-lora"
+    description: "Fine-tuned local model. GPU gerektirir."
+
+  local_dev:
+    provider: "ollama"
+    model_id: "llama3.1:8b"
+    description: "Ücretsiz local geliştirme. OpenAI masrafı olmadan test."

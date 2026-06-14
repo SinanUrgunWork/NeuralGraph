@@ -1,0 +1,36 @@
+# Environment — NEVER commit secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Data (too large for git)
+data/raw/
+data/processed/
+data/benchmark_qa.json
+
+# Models
+models/
+
+# Evaluation outputs
+eval_results.json
+
+# MLflow local store
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

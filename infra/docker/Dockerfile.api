@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────
+# NeuralGraph — API Dockerfile
+# Multi-stage build: builder stage + runtime stage
+# Boyut optimizasyonu: sadece runtime bağımlılıkları son imaja girer
+# ─────────────────────────────────────────────────────────────
+
+# Stage 1: Build
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+# Sistem bağımlılıkları (build için gerekli, runtime'da gerekmez)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Önce sadece bağımlılık dosyasını kopyala (Docker layer cache)
+COPY pyproject.toml ./
+
+# Bağımlılıkları wheels olarak derle
+RUN pip install --upgrade pip && \
+    pip wheel --no-cache-dir --wheel-dir /wheels -e .
+
+# Stage 2: Runtime
+FROM python:3.11-slim AS runtime
+
+WORKDIR /app
+
+# Sadece runtime için sistem bağımlılıkları
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Güvenlik: root olmayan kullanıcı ile çalıştır
+RUN useradd --create-home --shell /bin/bash appuser
+
+# Builder'dan wheels'i kopyala ve kur
+COPY --from=builder /wheels /wheels
+COPY pyproject.toml ./
+RUN pip install --no-cache-dir --no-index --find-links=/wheels -e . && \
+    rm -rf /wheels
+
+# Kaynak kodunu kopyala
+COPY src/ ./src/
+COPY configs/ ./configs/
+
+# Kullanıcı değiştir
+USER appuser
+
+# Port aç
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Uygulama başlat
+CMD ["uvicorn", "src.serving.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

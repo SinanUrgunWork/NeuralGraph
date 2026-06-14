@@ -1,0 +1,143 @@
+<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Segoe UI', Arial, sans-serif">
+  <title>NeuralGraph Architecture Diagram</title>
+  <desc>Data pipeline flows from ArXiv through Neo4j and Qdrant into a multi-agent query pipeline ending in a final answer, with MLflow and monitoring infrastructure below.</desc>
+
+  <rect width="800" height="520" fill="#0d1117"/>
+
+  <text x="24" y="22" font-size="10" fill="#8b949e" letter-spacing="1.5" font-weight="600">DATA PIPELINE</text>
+  <text x="24" y="262" font-size="10" fill="#8b949e" letter-spacing="1.5" font-weight="600">QUERY PIPELINE</text>
+  <text x="24" y="432" font-size="10" fill="#8b949e" letter-spacing="1.5" font-weight="600">INFRASTRUCTURE</text>
+
+  <line x1="24" y1="28" x2="776" y2="28" stroke="#21262d" stroke-width="1"/>
+  <line x1="24" y1="268" x2="776" y2="268" stroke="#21262d" stroke-width="1"/>
+  <line x1="24" y1="438" x2="776" y2="438" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ArXiv API -->
+  <rect x="24" y="48" width="110" height="64" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="79" y="72" font-size="11" fill="#58a6ff" text-anchor="middle" font-weight="700">ArXiv API</text>
+  <text x="79" y="88" font-size="9.5" fill="#8b949e" text-anchor="middle">5,000 papers</text>
+  <text x="79" y="101" font-size="9.5" fill="#8b949e" text-anchor="middle">cs.AI / cs.LG / cs.CL</text>
+
+  <line x1="134" y1="80" x2="158" y2="80" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Pipeline steps -->
+  <rect x="158" y="48" width="200" height="64" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="200" y="70" font-size="10" fill="#3fb950" text-anchor="middle">Ingest</text>
+  <text x="258" y="70" font-size="10" fill="#3fb950" text-anchor="middle">Chunk</text>
+  <text x="316" y="70" font-size="10" fill="#3fb950" text-anchor="middle">Embed</text>
+  <line x1="218" y1="70" x2="238" y2="70" stroke="#3fb950" stroke-width="1" marker-end="url(#arr-green)"/>
+  <line x1="276" y1="70" x2="296" y2="70" stroke="#3fb950" stroke-width="1" marker-end="url(#arr-green)"/>
+  <text x="258" y="92" font-size="9" fill="#8b949e" text-anchor="middle">512-token chunks</text>
+  <text x="258" y="104" font-size="9" fill="#8b949e" text-anchor="middle">text-embedding-3-small</text>
+
+  <line x1="358" y1="68" x2="382" y2="68" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="338" y1="112" x2="338" y2="152" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Qdrant -->
+  <rect x="382" y="48" width="110" height="64" rx="8" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="437" y="71" font-size="11" fill="#f78166" text-anchor="middle" font-weight="700">Qdrant</text>
+  <text x="437" y="87" font-size="9.5" fill="#8b949e" text-anchor="middle">Vector Store</text>
+  <text x="437" y="100" font-size="9.5" fill="#8b949e" text-anchor="middle">1536-dim · Cosine</text>
+
+  <!-- Neo4j -->
+  <rect x="238" y="152" width="180" height="68" rx="8" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="328" y="175" font-size="11" fill="#d2a8ff" text-anchor="middle" font-weight="700">Neo4j Graph</text>
+  <text x="328" y="192" font-size="9" fill="#8b949e" text-anchor="middle">Paper · Author · Category</text>
+  <text x="328" y="205" font-size="9" fill="#8b949e" text-anchor="middle">AUTHORED_BY · SEMANTICALLY_SIMILAR</text>
+
+  <!-- User Query -->
+  <rect x="24" y="288" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="79" y="308" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">User Query</text>
+  <text x="79" y="326" font-size="9.5" fill="#8b949e" text-anchor="middle">natural language</text>
+
+  <line x1="134" y1="314" x2="158" y2="314" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Planner -->
+  <rect x="158" y="288" width="110" height="52" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="213" y="308" font-size="11" fill="#58a6ff" text-anchor="middle" font-weight="700">Planner</text>
+  <text x="213" y="323" font-size="9" fill="#8b949e" text-anchor="middle">gpt-4o-mini</text>
+  <text x="213" y="334" font-size="9" fill="#8b949e" text-anchor="middle">sub-query decomp.</text>
+
+  <line x1="268" y1="314" x2="292" y2="314" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Retriever -->
+  <rect x="292" y="288" width="126" height="52" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="355" y="308" font-size="11" fill="#3fb950" text-anchor="middle" font-weight="700">Retriever</text>
+  <text x="355" y="323" font-size="9" fill="#8b949e" text-anchor="middle">Vector + Graph</text>
+  <text x="355" y="334" font-size="9" fill="#8b949e" text-anchor="middle">Hybrid RAG</text>
+
+  <line x1="418" y1="314" x2="442" y2="314" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Reasoner -->
+  <rect x="442" y="288" width="110" height="52" rx="8" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="497" y="308" font-size="11" fill="#f78166" text-anchor="middle" font-weight="700">Reasoner</text>
+  <text x="497" y="323" font-size="9" fill="#8b949e" text-anchor="middle">gpt-4o</text>
+  <text x="497" y="334" font-size="9" fill="#8b949e" text-anchor="middle">answer synthesis</text>
+
+  <line x1="552" y1="314" x2="576" y2="314" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Critic -->
+  <rect x="576" y="288" width="110" height="52" rx="8" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="631" y="308" font-size="11" fill="#d2a8ff" text-anchor="middle" font-weight="700">Critic</text>
+  <text x="631" y="323" font-size="9" fill="#8b949e" text-anchor="middle">gpt-4o-mini</text>
+  <text x="631" y="334" font-size="9" fill="#8b949e" text-anchor="middle">quality gate</text>
+
+  <!-- re-plan loop -->
+  <path d="M631 340 Q631 395 213 395 Q213 370 213 340" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <text x="422" y="408" font-size="9" fill="#8b949e" text-anchor="middle">re-plan if confidence &lt; 0.7</text>
+
+  <!-- Final Answer -->
+  <rect x="700" y="288" width="76" height="52" rx="8" fill="#1c2d1e" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="738" y="311" font-size="10" fill="#3fb950" text-anchor="middle" font-weight="700">Answer</text>
+  <text x="738" y="328" font-size="9" fill="#8b949e" text-anchor="middle">+ sources</text>
+  <line x1="686" y1="314" x2="700" y2="314" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Qdrant → Retriever -->
+  <path d="M437 112 Q437 280 355 288" fill="none" stroke="#f78166" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <!-- Neo4j → Retriever -->
+  <path d="M328 220 Q328 280 355 288" fill="none" stroke="#d2a8ff" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+
+  <!-- Infrastructure -->
+  <rect x="24" y="452" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="79" y="474" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">FastAPI</text>
+  <text x="79" y="490" font-size="9.5" fill="#8b949e" text-anchor="middle">:8000 · /metrics</text>
+
+  <line x1="134" y1="478" x2="158" y2="478" stroke="#30363d" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="158" y="452" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="213" y="474" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">Prometheus</text>
+  <text x="213" y="490" font-size="9.5" fill="#8b949e" text-anchor="middle">scraping</text>
+
+  <line x1="268" y1="478" x2="292" y2="478" stroke="#30363d" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="292" y="452" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="347" y="474" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">Grafana</text>
+  <text x="347" y="490" font-size="9.5" fill="#8b949e" text-anchor="middle">:3000 dashboards</text>
+
+  <rect x="442" y="452" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="497" y="474" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">MLflow</text>
+  <text x="497" y="490" font-size="9.5" fill="#8b949e" text-anchor="middle">experiment tracking</text>
+
+  <rect x="592" y="452" width="110" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="647" y="471" font-size="11" fill="#e6edf3" text-anchor="middle" font-weight="600">GitHub Actions</text>
+  <text x="647" y="487" font-size="9" fill="#8b949e" text-anchor="middle">CI/CD · model gate</text>
+
+  <rect x="702" y="452" width="74" height="52" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="739" y="471" font-size="10" fill="#e6edf3" text-anchor="middle" font-weight="600">Docker</text>
+  <text x="739" y="485" font-size="9" fill="#8b949e" text-anchor="middle">+ K8s</text>
+
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#30363d"/>
+    </marker>
+    <marker id="arr-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#f78166"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#d2a8ff"/>
+    </marker>
+  </defs>
+</svg>

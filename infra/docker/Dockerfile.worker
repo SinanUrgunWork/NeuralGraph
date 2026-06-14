@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────────────────────
+# NeuralGraph — Worker Dockerfile
+# Pipeline işleri için: ingest, embed, graph build
+# API Dockerfile'dan farklı olarak daha fazla RAM/CPU gerektiriyor
+# ─────────────────────────────────────────────────────────────
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc g++ curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml ./
+RUN pip install --upgrade pip && pip install --no-cache-dir -e .
+
+COPY src/ ./src/
+COPY configs/ ./configs/
+
+# Worker komutları Makefile veya orchestrator tarafından belirlenir
+# Örnek: docker run --rm worker python src/pipeline/ingest.py
+CMD ["python", "--version"]

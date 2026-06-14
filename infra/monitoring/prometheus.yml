@@ -1,0 +1,38 @@
+# Prometheus Konfigürasyonu
+# Bu dosya Prometheus'a "hangi endpointleri scrape et" der
+# Her 15 saniyede bir /metrics endpointini sorgular
+
+global:
+  scrape_interval: 15s       # Her 15 saniyede metrik topla
+  evaluation_interval: 15s   # Alert kurallarını her 15s değerlendir
+  scrape_timeout: 10s
+
+# Uyarı kuralları (isteğe bağlı, gelişmiş)
+# rule_files:
+#   - "alert_rules.yml"
+
+scrape_configs:
+  # NeuralGraph API — FastAPI uygulamasının /metrics endpointi
+  - job_name: "neuralgraph_api"
+    static_configs:
+      - targets: ["api:8000"]       # Docker network içinde "api" servisi
+        labels:
+          service: "api"
+          environment: "production"
+    metrics_path: "/metrics"
+    scrape_interval: 15s
+
+  # Prometheus'un kendi metrikleri
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # (Opsiyonel) Neo4j metrikleri — neo4j-prometheus-exporter kurulursa ekle
+  # - job_name: "neo4j"
+  #   static_configs:
+  #     - targets: ["neo4j:2004"]
+
+  # (Opsiyonel) Node exporter — sunucu CPU/RAM metrikleri
+  # - job_name: "node_exporter"
+  #   static_configs:
+  #     - targets: ["node-exporter:9100"]
