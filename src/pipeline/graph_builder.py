@@ -22,7 +22,6 @@ USAGE:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import mlflow
 from neo4j import GraphDatabase
@@ -295,8 +294,6 @@ def run_graph_pipeline(
     recreate_indexes: bool = True,
 ) -> None:
     """Full pipeline: read papers → build graph → log to MLflow."""
-    config = load_config()
-
     papers = []
     with open(papers_path, encoding="utf-8") as f:
         for line in f:
@@ -316,7 +313,7 @@ def run_graph_pipeline(
             if recreate_indexes:
                 gb.create_indexes()
 
-            total = gb.ingest_papers(papers)
+            gb.ingest_papers(papers)
             stats = gb.get_stats()
 
             mlflow.log_params({"paper_count": len(papers)})

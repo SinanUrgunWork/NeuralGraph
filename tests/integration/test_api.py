@@ -32,8 +32,8 @@ def client(mock_orchestrator):
     """FastAPI test istemcisi."""
     with patch("src.serving.api.HybridGraphRAG"), \
          patch("src.serving.api.ResearchOrchestrator", return_value=mock_orchestrator):
-        from src.serving.api import app
         import src.serving.api as api_module
+        from src.serving.api import app
         api_module.orchestrator = mock_orchestrator
         with TestClient(app) as c:
             yield c

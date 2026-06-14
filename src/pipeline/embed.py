@@ -23,7 +23,6 @@ USAGE:
 from __future__ import annotations
 
 import time
-from pathlib import Path
 
 import mlflow
 from openai import OpenAI
@@ -32,7 +31,7 @@ from qdrant_client.models import Distance, PointStruct, VectorParams
 
 from src.logger import get_logger
 from src.pipeline.chunk import load_chunks
-from src.settings import load_config, settings
+from src.settings import settings
 
 log = get_logger(__name__)
 

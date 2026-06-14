@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from openai import OpenAI
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, Filter, PointStruct, VectorParams
+from qdrant_client.models import PointStruct, VectorParams
 
 from src.logger import get_logger
 from src.settings import settings

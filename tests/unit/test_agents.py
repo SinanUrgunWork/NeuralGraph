@@ -7,10 +7,8 @@ OpenAI API mock'lanır — gerçek çağrı yapılmaz.
 import json
 from unittest.mock import MagicMock, patch
 
-import pytest
-
-from src.agents.planner import PlannerAgent
 from src.agents.critic import CriticAgent
+from src.agents.planner import PlannerAgent
 
 
 class TestPlannerAgent:

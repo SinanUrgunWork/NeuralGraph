@@ -39,7 +39,7 @@ import subprocess
 import sys
 
 from src.logger import get_logger
-from src.settings import load_config, settings
+from src.settings import load_config
 
 log = get_logger(__name__)
 

@@ -40,7 +40,6 @@ if "langchain_community.chat_models.vertexai" not in sys.modules:
     _stub.ChatVertexAI = _ChatVertexAI  # type: ignore[attr-defined]
     sys.modules["langchain_community.chat_models.vertexai"] = _stub
 
-import pandas as pd
 from datasets import Dataset
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from ragas import evaluate

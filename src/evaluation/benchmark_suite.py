@@ -21,7 +21,6 @@ import sys
 import time
 from pathlib import Path
 
-import mlflow
 from openai import OpenAI
 
 from src.agents.orchestrator import ResearchOrchestrator

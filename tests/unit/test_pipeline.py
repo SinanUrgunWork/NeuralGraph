@@ -5,12 +5,10 @@ Pipeline modüllerinin birim testleri.
 Bu testler dış bağlantı (API, DB) gerektirmez.
 """
 import json
-import tempfile
-from pathlib import Path
 
 import pytest
 
-from src.pipeline.chunk import chunk_paper, Chunk, process_all
+from src.pipeline.chunk import Chunk, chunk_paper, process_all
 
 
 class TestChunking:
@@ -87,5 +85,5 @@ class TestChunking:
 
         # Dosya içeriğini doğrula
         with open(output_file) as f:
-            lines = [json.loads(l) for l in f if l.strip()]
+            lines = [json.loads(line) for line in f if line.strip()]
         assert len(lines) == len(chunks)
